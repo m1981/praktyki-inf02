@@ -1,0 +1,52 @@
+
+graph TD
+    %% --- STYLE BAZOWE ---
+    classDef subnet fill:#e1f5fe,stroke:#0288d1,stroke-width:2px,color:#01579b;
+    classDef device fill:#ffffff,stroke:#333,stroke-width:1px;
+    classDef router fill:#ffecb3,stroke:#ff6f00,stroke-width:2px;
+    classDef internet fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,stroke-dasharray: 5 5;
+    classDef decision fill:#fff9c4,stroke:#fbc02d,stroke-dasharray: 5 5;
+
+    %% --- NOWY STYL PODŚWIETLENIA ---
+    classDef highlight fill:#fff176,stroke:#f57f17,stroke-width:4px,stroke-dasharray: 0;
+
+    %% --- ŚWIAT ZEWNĘTRZNY ---
+    subgraph INTERNET ["☁️ INTERNET (Świat Zdalny)"]
+        %% Użycie cudzysłowu dla bezpieczeństwa
+        Google["Serwer Google<br>IP: 8.8.8.8"]:::device:::
+    end
+
+    %% --- NASZE BIURO ---
+    subgraph SOHO_LAN ["🏢 BIURO SOHO (Sieć Lokalna: 10.10.10.0/24)"]
+        
+        %% Urządzenia w biurze (Cudzysłowy dodane)
+        Laptop["💻 Laptop Pracownika<br>IP: 10.10.10.105<br>Maska: /24<br>Brama: .1"]:::device:::
+        NAS["🗄️ Serwer NAS<br>IP: 10.10.10.30"]:::device:::
+        Switch["🔄 Switch L2<br>(Tylko MAC, nie widzi IP)"]:::device:::
+        
+        %% Router - Brama (Cudzysłowy dodane)
+        Router["🚪 Router Brama Domyślna<br>IP LAN: 10.10.10.1<br>IP WAN: Publiczny"]:::router:::highlight
+
+        %% --- PROCES DECYZYJNY NA LAPTOPIE ---
+        %% UWAGA: Węzły rombowe {} są bardzo wrażliwe.
+        %% Używam encji HTML dla nawiasów () i dwukropka :
+        Laptop --> Decision{"❓ DECYZJA ROUTINGOWA<br>Komputer sprawdza Maskę #40;Czy cel jest lokalny?#41;"}:::decision:::
+        
+        %% Ścieżka 1: Lokalna
+        Decision -- "Cel: 10.10.10.30 (Lokalny)" --> PathLocal["Ścieżka Lokalna<br>Cel w tej samej podsieci"]:::device:::
+        PathLocal -->|"1. ARP na MAC NAS-a<br>2. Wysyłka bezpośrednia"| Switch
+        Switch -->|"Przekazanie ramki L2"| NAS
+
+        %% Ścieżka 2: Zdalna
+        Decision -- "Cel: 8.8.8.8 (Zdalny)" --> PathRemote["Ścieżka Zdalna<br>Cel poza podsiecią"]:::device:::
+        PathRemote -->|"1. ARP na MAC Bramy<br>2. Wysyłka do Bramy"| Switch
+        Switch -->|"Przekazanie ramki L2"| Router
+    end
+
+    %% Połączenie Routera z Internetem
+    Router ==>|"Routing + NAT"| InternetConnection(("Łącze WAN")):::device:::highlight
+    InternetConnection ==> Google
+
+    %% Style dla subgraphów
+    class SOHO_LAN subnet;
+    class INTERNET internet;
