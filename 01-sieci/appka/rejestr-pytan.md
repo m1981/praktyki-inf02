@@ -83,7 +83,7 @@ zob. PYT-004).
 | PYT-073 | decyzja     | zamknięte        | Ścieżka pod arkusz egzaminacyjny: 6 etapów, start od etapów 1–2   |
 | PYT-074 | decyzja     | zamknięte (a)    | Akceptacja scenariusza etapów 1–2 („Arkusz krok po kroku”)        |
 | PYT-075 | blokujace   | zamknięte (b)    | Słowo „Komputer” w kwestii etapu 2, krok 11                       |
-| PYT-076 | z-domyslna  | otwarte          | Test nazw na stronie „Arkusz krok po kroku”                       |
+| PYT-076 | z-domyslna  | zamknięte (a)    | Test nazw na stronie „Arkusz krok po kroku”                       |
 | PYT-077 | z-domyslna  | zamknięte (a)    | Mechanika i podpowiedzi ćwiczenia „tabela adresów”                |
 | PYT-078 | decyzja     | zamknięte (b)    | Commit strony „Arkusz krok po kroku” (etapy 1–2)                  |
 | PYT-079 | decyzja     | zamknięte (→081) | Link do strony „Arkusz krok po kroku” z teorii                    |
@@ -1096,7 +1096,7 @@ znaczy dziś PYT-061a, PYT-062c, PYT-060a.
 - **Odpowiedź (2026-11-20):** „75 tak 77a 78b 79 hmm moze byc ale dlabym tez wszystkie interaktywne cwiczenia na jednej stronie dodatkowo taki drugi punkt wejscia. Poszukaj wszystkich interaktywnych labow a potem zrob sobie obraz mapy wszystkich laczy od index.html zebys zobaczyl caly widok z lotu ptaka i zaproponuj jakbys to widzial?”
 - **Rozstrzygnięcie:** „75 tak” = zgoda na rekomendację (b): kwestia zostaje co do słowa; „komputer” wolno na tej stronie tylko w kwestiach postaci.
 
-### PYT-076 · z-domyslna · otwarte
+### PYT-076 · z-domyslna · zamknięte
 
 - **Kontekst:** test nazw zna tylko słownik („Router”, „Switch”, „Laptop”…) i zakazuje słów „ruter”,
   „przełącznik” wszędzie. PYT-074a przyjął na tej stronie nazwy z arkusza. Do tego polecenia ćwiczeń
@@ -1112,6 +1112,7 @@ znaczy dziś PYT-061a, PYT-062c, PYT-060a.
   nazw obejmuje tylko strony ARP, maski i routingu (bez zmian w jego regułach).
 - **Odpowiedź (2026-11-20):** „76 co tam bedzie testowane? 84a 85a”
 - **Rozstrzygnięcie:** pytanie operatora „co tam będzie testowane?” – agent wyjaśnił zakres testu (zakaz „Router/Switch/Laptop/notebook/hub” na tej stronie, „komputer” tylko w kwestiach postaci, nazwy z arkusza dowolną literą w zdaniach). Odpowiedź domyślna (a) zostaje; do potwierdzenia, jeśli operator ma uwagi.
+- **Odpowiedź (2026-11-27):** „76 tak teraz poczekam az uczniowie zglosza sugestie do wszystkich zakladek. na razie czekamy” → (a); praca wstrzymana do sugestii uczniów.
 
 ### PYT-077 · z-domyslna · zamknięte
 
